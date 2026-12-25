@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTA İstanbul — Prototip</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="title">İSTANBUL<span>gün batımı</span></div>
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div id="status-panel">
+      <div id="money">₺000500</div>
+      <div id="weapon">
+        <svg class="weapon-icon hidden" data-weapon="fist" viewBox="0 0 120 50"><path d="M40 14h10v14H40zM52 10h10v18H52zM64 11h10v17H64zM76 15h10v13H76zM34 24l8-4v10h44v6c0 6-6 10-12 10H54c-8 0-12-4-20-14z"/></svg>
+        <svg class="weapon-icon" data-weapon="pistol" viewBox="0 0 120 50"><path d="M22 10h76v13H66l-3 6H50l-6 17H27l8-23H22zM52 25h9l-1 2h-9zM26 6h5v4h-5zM90 6h5v4h-5z"/></svg>
+        <svg class="weapon-icon hidden" data-weapon="rifle" viewBox="0 0 120 50"><path d="M3 20l25-4v-3h44v3h20v3h25v4H92v5H68l5 18-11 3-7-21h-7l-6 14H31l6-15H28L4 34zM44 8h16v4H44z"/></svg>
+        <span id="weapon-name">TABANCA</span>
+      </div>
+      <div id="stars"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/></svg></div>
+    </div>
+    <div id="vitals">
+      <div class="bar health"><i id="health"></i></div>
+      <div class="bar armor"><i id="armor"></i></div>
+    </div>
+    <div id="crosshair" class="hidden"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="speedo" class="hidden"><b id="speed">0</b><small>km/sa</small><em id="drift">DRIFT</em></div>
+    <div id="prompt" class="hidden"></div>
+  </div>
+
+  <div id="faint" role="alert"><h2>BAYILDIN</h2><p>Acil Servise Kaldırıldın (-₺250)</p></div>
+
+  <div id="overlay">
+    <div class="card">
+      <h1>İSTANBUL</h1>
+      <p id="status">Yükleniyor…</p>
+      <ul>
+        <li><kbd>W A S D</kbd> yürü / sür</li>
+        <li><kbd>Shift</kbd> koş</li>
+        <li><kbd>Fare</kbd> kamera · <kbd>Tekerlek</kbd> yakınlaştır</li>
+        <li><kbd>F</kbd> arabaya bin / in</li>
+        <li><kbd>Space</kbd> el freni (drift)</li>
+        <li><kbd>R</kbd> arabayı düzelt · <kbd>H</kbd> korna</li>
+        <li><kbd>Sağ tık</kbd> nişan · <kbd>Sol tık</kbd> ateş</li>
+        <li><kbd>1</kbd> tabanca · <kbd>2</kbd> tüfek · <kbd>Q</kbd> silahı kaldır</li>
+        <li><kbd>V</kbd> araç tipini değiştir</li>
+        <li><kbd>E</kbd> simit al · <kbd>M</kbd> sesi kapat/aç</li>
+      </ul>
+      <button id="start" disabled>Başla</button>
+    </div>
+  </div>
+
+  <!-- Klasik script: index.html çift tıklanarak da açılabilsin diye. Kütüphaneler main.js içinde CDN'den import edilir. -->
+  <script src="js/game.js"></script>
+  <script type="module" src="js/world.js"></script>
+  <script type="module" src="js/lighting.js"></script>
+  <script type="module" src="js/player.js"></script>
+  <script type="module" src="js/npcs.js"></script>
+  <script type="module" src="js/audio.js"></script>
+  <script type="module" src="js/vehicles.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/feel.js"></script>
+</body>
+</html>
